@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Add one <url> per real, indexable page. Anchor sections (#work, #experience) are not separate URLs. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://bahaa.qzz.io/</loc>
+  </url>
+</urlset>
