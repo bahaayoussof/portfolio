@@ -21,19 +21,19 @@ const Header = () => {
       <div className="hero-grid-mesh" />
 
       <div className="studio-hero-container">
-        {/* Top Tagline Badge */}
-        <motion.div
+        {/* Identity badge doubles as the page's single H1 (name + role) */}
+        <motion.h1
           className="hero-tag-badge"
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
           <IconTerminal2 size={16} className="tag-icon" />
-          <span>SOFTWARE ENGINEER // FRONTEND & MOBILE</span>
-        </motion.div>
+          <span>Bahaa Youssof // Frontend Engineer</span>
+        </motion.h1>
 
         {/* Main Powerful Headline */}
-        <motion.h1
+        <motion.p
           className="hero-main-title"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -41,7 +41,7 @@ const Header = () => {
         >
           Building <span className="text-gradient">high-quality interfaces</span> &
           scalable web applications.
-        </motion.h1>
+        </motion.p>
 
         {/* Supporting Subheading */}
         <motion.p
@@ -50,9 +50,9 @@ const Header = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          Specializing in React, Next.js, TypeScript, and React Native. Engineering
-          high-concurrency SaaS applications, legal tech platforms, and interactive POS
-          telemetry systems.
+          Frontend Engineer specializing in React, Next.js, TypeScript, and React Native.
+          Engineering SaaS and FinTech web applications, legal tech platforms, and
+          high-volume POS payment systems.
         </motion.p>
 
         {/* Action Buttons & Social Links */}

@@ -5,18 +5,28 @@ import type { ClientProject } from "../../types/experience";
 interface ProjectNestedCardProps {
   project: ClientProject;
   displayNumber: string;
+  /** Collapsed cards stay in the DOM (crawlable) but are hidden and inert. */
+  collapsed?: boolean;
 }
 
-const ProjectNestedCard = ({ project, displayNumber }: ProjectNestedCardProps) => {
+const ProjectNestedCard = ({
+  project,
+  displayNumber,
+  collapsed = false,
+}: ProjectNestedCardProps) => {
   const isCurrent = Boolean(project.isCurrent);
 
   return (
     <motion.div
       className="project-nested-card"
-      initial={{ opacity: 0, height: 0 }}
-      animate={{ opacity: 1, height: "auto" }}
-      exit={{ opacity: 0, height: 0 }}
+      initial={false}
+      animate={
+        collapsed
+          ? { opacity: 0, height: 0, transitionEnd: { display: "none" } }
+          : { display: "flex", opacity: 1, height: "auto" }
+      }
       transition={{ duration: 0.3 }}
+      inert={collapsed}
     >
       {/* Project Title & Badge */}
       <div className="project-header">

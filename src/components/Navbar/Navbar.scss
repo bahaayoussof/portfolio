@@ -113,6 +113,20 @@
       &.rotating svg {
         animation: rotate 0.6s ease-in-out;
       }
+
+      // Dark theme shows the sun, light theme shows the moon.
+      .theme-icon-moon {
+        display: none;
+      }
+
+      :root[data-theme="light"] & {
+        .theme-icon-moon {
+          display: block;
+        }
+        .theme-icon-sun {
+          display: none;
+        }
+      }
     }
 
     .btn-github-link {

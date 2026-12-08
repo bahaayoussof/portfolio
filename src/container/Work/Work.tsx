@@ -34,7 +34,9 @@ const Work = () => {
           </div>
           <h2 className="work-title">Crafted Digital Products & Web Platforms</h2>
           <p className="work-subtitle">
-            Replacing generic template cards with full-scale engineering breakdowns.
+            Full-stack and frontend web applications built with React, Next.js,
+            TypeScript, and Node.js — from AI-powered SaaS tools to real-time
+            collaboration.
           </p>
         </div>
 
@@ -78,15 +80,13 @@ const Work = () => {
               </div>
 
               <div className="flagship-tab-content">
-                {activeTab === "overview" ? (
-                  <p className="tab-text">
-                    <strong>Impact:</strong> {flagshipProject.impact}
-                  </p>
-                ) : (
-                  <p className="tab-text">
-                    <strong>Architecture:</strong> {flagshipProject.architecture}
-                  </p>
-                )}
+                {/* Both panels rendered (crawlable); inactive one uses `hidden`. */}
+                <p className="tab-text" hidden={activeTab !== "overview"}>
+                  <strong>Impact:</strong> {flagshipProject.impact}
+                </p>
+                <p className="tab-text" hidden={activeTab !== "architecture"}>
+                  <strong>Architecture:</strong> {flagshipProject.architecture}
+                </p>
               </div>
 
               {/* Impact Metrics Row */}
@@ -146,7 +146,7 @@ const Work = () => {
               <div className="mockup-image-wrap">
                 <img
                   src={flagshipProject.imageUrl}
-                  alt={flagshipProject.title}
+                  alt={`${flagshipProject.title} dashboard screenshot`}
                   loading="lazy"
                   decoding="async"
                   width={flagshipProject.imageWidth}
@@ -171,7 +171,7 @@ const Work = () => {
               <div className="project-image-container">
                 <img
                   src={project.imageUrl}
-                  alt={project.title}
+                  alt={`${project.title} app screenshot`}
                   loading="lazy"
                   decoding="async"
                   width={project.imageWidth}
@@ -206,7 +206,7 @@ const Work = () => {
               <div className="project-content">
                 <div className="project-top">
                   <span className="project-cat">{project.category}</span>
-                  <h4 className="project-title">{project.title}</h4>
+                  <h3 className="project-title">{project.title}</h3>
                 </div>
                 <p className="project-desc">{project.description}</p>
                 <div className="project-highlight">

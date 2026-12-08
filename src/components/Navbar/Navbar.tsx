@@ -20,7 +20,7 @@ const NAV_ITEMS = [
 const Navbar = () => {
   const [toggle, setToggle] = useState(false);
   const [isRotating, setIsRotating] = useState(false);
-  const { theme, toggleTheme } = useTheme();
+  const { toggleTheme } = useTheme();
   const rotateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -61,11 +61,10 @@ const Navbar = () => {
             onClick={handleThemeToggle}
             aria-label="Toggle theme"
           >
-            {theme === "light" ? (
-              <IconMoonFilled size={18} />
-            ) : (
-              <IconSunFilled size={18} />
-            )}
+            {/* Both rendered; CSS picks one via [data-theme] so prerendered HTML
+                matches every user's saved theme (no hydration mismatch). */}
+            <IconMoonFilled size={18} className="theme-icon-moon" />
+            <IconSunFilled size={18} className="theme-icon-sun" />
           </button>
 
           <a

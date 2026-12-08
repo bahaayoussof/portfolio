@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   IconMapPin,
   IconCalendar,
@@ -44,7 +44,6 @@ const Experience = () => {
           {companyExperiences.map((item, companyIndex) => {
             const projectsList = item.projects;
             const isExpanded = !!expandedCompanies[item.id];
-            const visibleProjects = isExpanded ? projectsList : projectsList.slice(0, 1);
 
             return (
               <motion.article
@@ -64,7 +63,7 @@ const Experience = () => {
                     <div>
                       <h3 className="company-name">{item.company}</h3>
                       <div className="role-title-row">
-                        <h4 className="role-title">{item.role}</h4>
+                        <p className="role-title">{item.role}</p>
                         {item.isCurrent && (
                           <span className="current-badge">
                             <span className="pulse-dot" />
@@ -101,21 +100,22 @@ const Experience = () => {
 
                 {/* Grouped Client Projects List */}
                 <div className="projects-container">
-                  <AnimatePresence initial={false}>
-                    {visibleProjects.map((project, projIndex) => {
-                      const displayNumber = String(
-                        projectsList.length - projIndex,
-                      ).padStart(2, "0");
+                  {/* All projects stay rendered so their text is in the prerendered
+                      HTML; only the first is expanded until "Show More". */}
+                  {projectsList.map((project, projIndex) => {
+                    const displayNumber = String(
+                      projectsList.length - projIndex,
+                    ).padStart(2, "0");
 
-                      return (
-                        <ProjectNestedCard
-                          key={project.id}
-                          project={project}
-                          displayNumber={displayNumber}
-                        />
-                      );
-                    })}
-                  </AnimatePresence>
+                    return (
+                      <ProjectNestedCard
+                        key={project.id}
+                        project={project}
+                        displayNumber={displayNumber}
+                        collapsed={!isExpanded && projIndex > 0}
+                      />
+                    );
+                  })}
 
                   {item.projects.length > 1 && (
                     <div className="show-more-wrapper">

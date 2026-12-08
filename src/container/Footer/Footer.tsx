@@ -63,7 +63,8 @@ const Footer = () => {
         </div>
 
         <div className="copy-right">
-          <p>© {new Date().getFullYear()} Bahaa Youssof - All rights reserved</p>
+          {/* Year is baked in at build time; client may differ after New Year. */}
+          <p suppressHydrationWarning>© {new Date().getFullYear()} Bahaa Youssof - All rights reserved</p>
         </div>
       </div>
     </footer>

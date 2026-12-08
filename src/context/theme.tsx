@@ -11,6 +11,7 @@ export const ThemeContext = createContext<ThemeContextValue | undefined>(undefin
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window === "undefined") return "dark"; // build-time prerender
     const savedTheme = localStorage.getItem("theme") as Theme | null;
     if (savedTheme === "light" || savedTheme === "dark") {
       return savedTheme;
