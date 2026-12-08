@@ -96,7 +96,7 @@ const MomahShowcaseMockup = ({ featuredProject }: MomahShowcaseMockupProps) => {
                 </div>
                 <div className="browser-url-bar">
                   <IconWorld size={12} className="url-icon" />
-                  <span className="url-text">momah-doc.bahaa.qzz.io</span>
+                  <span className="url-text">momah-kit.vercel.app</span>
                 </div>
               </div>
               <div className="browser-content-momah">
