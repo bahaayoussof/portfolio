@@ -64,13 +64,15 @@
   border: 1px solid var(--surface-border);
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: clamp(10px, 2.6vw, 12px);
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: clamp(0.5px, 0.4vw, 2px);
   text-transform: uppercase;
+  white-space: nowrap;
   margin-bottom: 2rem;
 
   .tag-icon {
+    flex-shrink: 0;
     color: var(--accent);
   }
   .sparkle-icon {
