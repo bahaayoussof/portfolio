@@ -1,30 +1,15 @@
-// Shared by /nuqta/ and /nuqta/privacy/: navbar + footer, language choice, dictionary rendering.
-// Each page defines window.NUQTA_DICT = { ar: {...}, en: {...} } before loading this file,
-// and marks elements with data-i18n (text), data-i18n-html (markup), data-i18n-alt,
-// data-i18n-aria, data-src ("{lang}" is replaced).
+// Navbar, menu and language switch for /nuqta/.
+// The Arabic text is the page's own markup, so it shows without waiting for this file.
+// English comes from window.NUQTA_DICT.en, keyed by data-i18n (text), data-i18n-alt and
+// data-i18n-aria; "{lang}" in data-src is replaced. index.html picks the first language.
 (() => {
-  const PLAY = "https://play.google.com/store/apps/details?id=com.nuqta.app";
-  const RELEASES = "https://github.com/bahaayoussof/Nuqta/releases"; // temporary, until the Play listing is live
-  const EMAIL = "baha2.youssef@gmail.com";
   const KEY = "nuqta-lang";
   const LANGS = ["ar", "en"];
 
   const SHARED = {
     ar: {
-      brand: "نُقْطَة",
-      navAria: "التنقل الرئيسي",
-      navFeatures: "المزايا",
-      navScreens: "من جوّه التطبيق",
-      navPrivacy: "الخصوصية",
-      navCta: "حمّل التطبيق",
       langToggle: "EN",
       langToggleAria: "Switch to English",
-      menuOpen: "افتح القائمة",
-      footTag: "دفتر النقوط بتاعك. تطبيق أندرويد.",
-      footLinks: "روابط",
-      footPlay: "Google Play",
-      footContact: "تواصل معانا",
-      footCopy: "© 2026 Bahaa Youssof",
     },
     en: {
       brand: "Nuqta",
@@ -46,6 +31,16 @@
   const page = window.NUQTA_DICT || { ar: {}, en: {} };
   const dict = { ar: { ...SHARED.ar, ...page.ar }, en: { ...SHARED.en, ...page.en } };
 
+  document
+    .querySelectorAll("[data-i18n]")
+    .forEach((el) => (dict.ar[el.dataset.i18n] = el.textContent.trim()));
+  document
+    .querySelectorAll("[data-i18n-alt]")
+    .forEach((el) => (dict.ar[el.dataset.i18nAlt] = el.alt));
+  document
+    .querySelectorAll("[data-i18n-aria]")
+    .forEach((el) => (dict.ar[el.dataset.i18nAria] = el.getAttribute("aria-label")));
+
   // Both languages must carry the same keys, so neither page can drift.
   const missing = LANGS.flatMap((l) =>
     Object.keys(dict[l === "ar" ? "en" : "ar"])
@@ -54,41 +49,7 @@
   );
   if (missing.length) console.error("nuqta i18n: missing keys", missing);
 
-  const isPrivacy = location.pathname.startsWith("/nuqta/privacy");
-  const icon = `<img src="/nuqta/assets/icon-192.png" width="32" height="32" alt="" />`;
-
-  const nav = document.createElement("header");
-  nav.className = "nav";
-  nav.innerHTML = `<div class="wrap nav-in">
-  <a class="brand" href="/nuqta/">${icon}<span data-i18n="brand"></span></a>
-  <nav class="nav-links" id="nav-menu" data-i18n-aria="navAria">
-    <a class="tlink" href="/nuqta/#features" data-i18n="navFeatures"></a>
-    <a class="tlink" href="/nuqta/#screens" data-i18n="navScreens"></a>
-    <a class="tlink" href="/nuqta/privacy/" data-i18n="navPrivacy"${isPrivacy ? ' aria-current="page"' : ""}></a>
-    <a class="btn menu-cta" href="${RELEASES}" data-i18n="navCta"></a>
-  </nav>
-  <button class="lang-btn" type="button"></button>
-  <a class="btn nav-cta" href="${RELEASES}" data-i18n="navCta"></a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu" data-i18n-aria="menuOpen">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6 6 18"/></svg>
-  </button>
-</div>`;
-  document.body.prepend(nav);
-
-  const foot = document.createElement("footer");
-  foot.className = "foot";
-  foot.innerHTML = `<div class="wrap foot-in">
-  <div><a class="brand" href="/nuqta/">${icon}<span data-i18n="brand"></span></a><p data-i18n="footTag"></p></div>
-  <div><h2 data-i18n="footLinks"></h2><ul>
-    <li><a class="tlink" href="/nuqta/#features" data-i18n="navFeatures"></a></li>
-    <li><a class="tlink" href="/nuqta/privacy/" data-i18n="navPrivacy"></a></li>
-    <li><a class="tlink" href="${PLAY}" data-i18n="footPlay"></a></li>
-  </ul></div>
-  <div><h2 data-i18n="footContact"></h2>
-    <a class="tlink" href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>
-    <p dir="ltr" data-i18n="footCopy"></p></div>
-</div>`;
-  document.body.append(foot);
+  const nav = document.querySelector(".nav");
 
   // Menu (mobile)
   const menuBtn = nav.querySelector(".menu-btn");
@@ -114,18 +75,6 @@
 
   // Language
   const fromHash = () => (/^#(ar|en)$/.exec(location.hash) || [])[1];
-  const stored = () => {
-    try {
-      const v = localStorage.getItem(KEY);
-      return LANGS.includes(v) ? v : null;
-    } catch {
-      return null;
-    }
-  };
-  const fromBrowser = () =>
-    (navigator.languages || [navigator.language])
-      .map((l) => String(l).slice(0, 2).toLowerCase())
-      .find((l) => LANGS.includes(l));
 
   let lang;
   const apply = (l) => {
@@ -136,14 +85,20 @@
     root.lang = l;
     root.dir = l === "ar" ? "rtl" : "ltr";
     if (t.title) document.title = t.title;
-    if (t.desc) document.querySelector('meta[name="description"]')?.setAttribute("content", t.desc);
-    document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = get(el.dataset.i18n)));
-    document.querySelectorAll("[data-i18n-html]").forEach((el) => (el.innerHTML = get(el.dataset.i18nHtml)));
-    document.querySelectorAll("[data-i18n-alt]").forEach((el) => (el.alt = get(el.dataset.i18nAlt)));
+    if (t.desc)
+      document.querySelector('meta[name="description"]')?.setAttribute("content", t.desc);
+    document
+      .querySelectorAll("[data-i18n]")
+      .forEach((el) => (el.textContent = get(el.dataset.i18n)));
+    document
+      .querySelectorAll("[data-i18n-alt]")
+      .forEach((el) => (el.alt = get(el.dataset.i18nAlt)));
     document
       .querySelectorAll("[data-i18n-aria]")
       .forEach((el) => el.setAttribute("aria-label", get(el.dataset.i18nAria)));
-    document.querySelectorAll("[data-src]").forEach((el) => (el.src = el.dataset.src.replace("{lang}", l)));
+    document
+      .querySelectorAll("[data-src]")
+      .forEach((el) => (el.src = el.dataset.src.replace("{lang}", l)));
     const btn = nav.querySelector(".lang-btn");
     btn.textContent = t.langToggle;
     btn.lang = l === "ar" ? "en" : "ar";
@@ -160,5 +115,6 @@
   });
   addEventListener("hashchange", () => fromHash() && apply(fromHash()));
 
-  apply(fromHash() || stored() || fromBrowser() || "ar");
+  apply(document.documentElement.lang);
+  document.documentElement.classList.remove("i18n-pending");
 })();

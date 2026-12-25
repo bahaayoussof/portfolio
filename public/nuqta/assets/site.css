@@ -1,19 +1,19 @@
 /* Shared by /nuqta/ and /nuqta/privacy/: tokens, base, navbar, footer, buttons. */
 @font-face {
   font-family: Tajawal;
-  src: url(/nuqta/assets/Tajawal-Regular.ttf) format("truetype");
+  src: url(/nuqta/assets/Tajawal-Regular.woff2) format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Tajawal;
-  src: url(/nuqta/assets/Tajawal-Medium.ttf) format("truetype");
+  src: url(/nuqta/assets/Tajawal-Medium.woff2) format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: Tajawal;
-  src: url(/nuqta/assets/Tajawal-Bold.ttf) format("truetype");
+  src: url(/nuqta/assets/Tajawal-Bold.woff2) format("woff2");
   font-weight: 700;
   font-display: swap;
 }

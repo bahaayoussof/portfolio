@@ -24,6 +24,11 @@ class ValidationError extends Error {
 
 // ─── Validation ───────────────────────────────────────────────────────────────
 
+/** Name and subject end up in mail headers, so they never carry line breaks. */
+function singleLine(value: string): string {
+  return value.replace(/\s+/g, " ").trim();
+}
+
 function validatePayload(body: unknown): ContactPayload {
   if (!body || typeof body !== "object") {
     throw new ValidationError("Request body must be a JSON object.");
@@ -32,9 +37,9 @@ function validatePayload(body: unknown): ContactPayload {
   const b = body as Record<string, unknown>;
 
   const payload: ContactPayload = {
-    name: typeof b.name === "string" ? b.name.trim() : "",
+    name: typeof b.name === "string" ? singleLine(b.name) : "",
     email: typeof b.email === "string" ? b.email.trim().toLowerCase() : "",
-    subject: typeof b.subject === "string" ? b.subject.trim() : "",
+    subject: typeof b.subject === "string" ? singleLine(b.subject) : "",
     message: typeof b.message === "string" ? b.message.trim() : "",
   };
 
@@ -77,12 +82,22 @@ interface EmailMeta {
   timestamp: string;
 }
 
-function buildHtml(p: ContactPayload, m: EmailMeta): string {
-  const safeMessage = p.message
+function escapeHtml(value: string): string {
+  return value
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/\n/g, "<br>");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function buildHtml(p: ContactPayload, m: EmailMeta): string {
+  // Everything below comes from the visitor, so nothing goes in unescaped.
+  const safeName = escapeHtml(p.name);
+  const safeEmail = escapeHtml(p.email);
+  const safeSubject = escapeHtml(p.subject);
+  const safeMessage = escapeHtml(p.message).replace(/\n/g, "<br>");
+  const safeIp = escapeHtml(m.ip);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -133,8 +148,8 @@ function buildHtml(p: ContactPayload, m: EmailMeta): string {
                       <tr>
                         <td>
                           <p style="margin:0 0 4px;color:#ed6f63;font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Sender</p>
-                          <p style="margin:0 0 4px;color:#f4f4f5;font-size:18px;font-weight:800;">${p.name}</p>
-                          <a href="mailto:${p.email}" style="color:#f0857a;font-size:14px;text-decoration:none;font-weight:500;">${p.email}</a>
+                          <p style="margin:0 0 4px;color:#f4f4f5;font-size:18px;font-weight:800;">${safeName}</p>
+                          <a href="mailto:${safeEmail}" style="color:#f0857a;font-size:14px;text-decoration:none;font-weight:500;">${safeEmail}</a>
                         </td>
                       </tr>
                     </table>
@@ -146,7 +161,7 @@ function buildHtml(p: ContactPayload, m: EmailMeta): string {
               <div style="margin-bottom:20px;">
                 <p style="margin:0 0 6px;color:#a1a1aa;font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;">Subject</p>
                 <div style="padding:14px 18px;background:#18181b;border-radius:12px;border:1px solid #27272a;color:#f4f4f5;font-size:15px;font-weight:700;">
-                  ${p.subject}
+                  ${safeSubject}
                 </div>
               </div>
 
@@ -172,7 +187,7 @@ function buildHtml(p: ContactPayload, m: EmailMeta): string {
                 </tr>
                 <tr>
                   <td style="padding:6px 0;color:#71717a;font-family:'JetBrains Mono','Courier New',monospace;font-weight:600;">Sender IP</td>
-                  <td style="padding:6px 0;color:#a1a1aa;font-family:'JetBrains Mono','Courier New',monospace;">${m.ip}</td>
+                  <td style="padding:6px 0;color:#a1a1aa;font-family:'JetBrains Mono','Courier New',monospace;">${safeIp}</td>
                 </tr>
               </table>
 
@@ -225,12 +240,6 @@ export default async function handler(
     return;
   }
 
-  // CORS — tighten ALLOWED_ORIGIN to your domain in production
-  const origin = process.env.ALLOWED_ORIGIN ?? "*";
-  res.setHeader("Access-Control-Allow-Origin", origin);
-  res.setHeader("Access-Control-Allow-Methods", "POST");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-
   // Env var guard — fail fast before any processing
   const apiKey = process.env.RESEND_API_KEY;
   const contactEmail = process.env.CONTACT_EMAIL;
@@ -247,13 +256,11 @@ export default async function handler(
     req.socket?.remoteAddress ??
     "unknown";
 
-  // Rate limit
+  // Rate limit. Keyed on the address Vercel saw, which a caller can't forge.
   if (isRateLimited(ip)) {
-    res
-      .status(429)
-      .json({
-        error: "Too many requests. Please wait a minute and try again.",
-      } satisfies ApiError);
+    res.status(429).json({
+      error: "Too many requests. Please wait a minute and try again.",
+    } satisfies ApiError);
     return;
   }
 
@@ -284,7 +291,10 @@ export default async function handler(
       timeStyle: "short",
       timeZone: "UTC",
     }) + " (UTC)";
-  const meta: EmailMeta = { ip, timestamp };
+  // Behind Cloudflare, `ip` is Cloudflare's; this header has the visitor's. It can be
+  // forged by calling Vercel directly, so it is only shown in the mail, never trusted.
+  const visitorIp = (req.headers["cf-connecting-ip"] as string | undefined) ?? ip;
+  const meta: EmailMeta = { ip: visitorIp, timestamp };
 
   // Send via Resend
   const resend = new Resend(apiKey);
@@ -304,21 +314,17 @@ export default async function handler(
 
     if (error) {
       console.error("[contact] Resend error:", error);
-      res
-        .status(502)
-        .json({
-          error: "Failed to deliver email. Please try again later.",
-        } satisfies ApiError);
+      res.status(502).json({
+        error: "Failed to deliver email. Please try again later.",
+      } satisfies ApiError);
       return;
     }
 
     res.status(200).json({ ok: true });
   } catch (err) {
     console.error("[contact] Unexpected error:", err);
-    res
-      .status(500)
-      .json({
-        error: "An unexpected error occurred. Please try again.",
-      } satisfies ApiError);
+    res.status(500).json({
+      error: "An unexpected error occurred. Please try again.",
+    } satisfies ApiError);
   }
 }

@@ -21,9 +21,46 @@
     <meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/png" sizes="32x32" href="/nuqta/assets/favicon-32.png" />
     <link rel="apple-touch-icon" href="/nuqta/assets/icon-192.png" />
-    <link rel="preload" href="/nuqta/assets/Tajawal-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <link
+      rel="preload"
+      href="/nuqta/assets/Tajawal-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/nuqta/assets/site.css" />
+    <script>
+      // The markup is Arabic. For an English visitor, set the direction now and keep the
+      // page hidden until site.js swaps the text, so nothing flashes or jumps.
+      (function () {
+        var root = document.documentElement;
+        var langs = ["ar", "en"];
+        var lang = (/^#(ar|en)$/.exec(location.hash) || [])[1];
+        try {
+          lang = lang || localStorage.getItem("nuqta-lang");
+        } catch (e) {}
+        if (langs.indexOf(lang) < 0) {
+          lang = (navigator.languages || [navigator.language])
+            .map(function (l) {
+              return String(l).slice(0, 2).toLowerCase();
+            })
+            .filter(function (l) {
+              return langs.indexOf(l) >= 0;
+            })[0];
+        }
+        if (lang !== "en") return;
+        root.lang = "en";
+        root.dir = "ltr";
+        root.className = "i18n-pending";
+        setTimeout(function () {
+          root.className = "";
+        }, 2000);
+      })();
+    </script>
     <style>
+      .i18n-pending body {
+        visibility: hidden;
+      }
       .hero {
         display: grid;
         gap: 40px;
@@ -176,135 +213,271 @@
     </style>
   </head>
   <body>
+    <!-- Temporary: the download links go to GitHub until the Play listing is live. -->
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="/nuqta/"
+          ><img src="/nuqta/assets/icon-192.png" width="32" height="32" alt="" /><span
+            data-i18n="brand"
+            >نُقْطَة</span
+          ></a
+        >
+        <nav
+          class="nav-links"
+          id="nav-menu"
+          data-i18n-aria="navAria"
+          aria-label="التنقل الرئيسي"
+        >
+          <a class="tlink" href="/nuqta/#features" data-i18n="navFeatures">المزايا</a>
+          <a class="tlink" href="/nuqta/#screens" data-i18n="navScreens"
+            >من جوّه التطبيق</a
+          >
+          <a class="tlink" href="/nuqta/privacy/" data-i18n="navPrivacy">الخصوصية</a>
+          <a
+            class="btn menu-cta"
+            href="https://github.com/bahaayoussof/Nuqta/releases"
+            data-i18n="navCta"
+            >حمّل التطبيق</a
+          >
+        </nav>
+        <button class="lang-btn" type="button" lang="en" aria-label="Switch to English">
+          EN
+        </button>
+        <a
+          class="btn nav-cta"
+          href="https://github.com/bahaayoussof/Nuqta/releases"
+          data-i18n="navCta"
+          >حمّل التطبيق</a
+        >
+        <button
+          class="menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          data-i18n-aria="menuOpen"
+          aria-label="افتح القائمة"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="i-open" d="M4 7h16M4 12h16M4 17h16" />
+            <path class="i-close" d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+    </header>
     <main>
       <section class="hero wrap">
         <div>
-          <h1 data-i18n="heroTitle"></h1>
-          <p class="lead" data-i18n="heroSub"></p>
+          <h1 data-i18n="heroTitle">دفتر النقوط بتاعك</h1>
+          <p class="lead" data-i18n="heroSub">
+            سجّل النقوط اللي بتدّيها واللي بتاخدها، واعرف مين ليك ومين عليك.
+          </p>
           <div class="cta">
-            <a class="btn" href="https://github.com/bahaayoussof/Nuqta/releases" data-i18n="heroCta"></a>
-            <a class="tlink" href="#privacy" data-i18n="heroLink"></a>
+            <a
+              class="btn"
+              href="https://github.com/bahaayoussof/Nuqta/releases"
+              data-i18n="heroCta"
+              >حمّل التطبيق</a
+            >
+            <a class="tlink" href="#privacy" data-i18n="heroLink"
+              >إزاي بنحافظ على بياناتك</a
+            >
           </div>
           <ul class="chips">
-            <li data-i18n="chipOffline"></li>
-            <li data-i18n="chipLangs"></li>
-            <li data-i18n="chipNoAds"></li>
+            <li data-i18n="chipOffline">بيشتغل من غير نت</li>
+            <li data-i18n="chipLangs">عربي وإنجليزي</li>
+            <li data-i18n="chipNoAds">من غير إعلانات</li>
           </ul>
         </div>
         <div class="hero-shot">
           <div class="phone big">
-            <img data-src="/nuqta/screens/{lang}/home.webp" data-i18n-alt="altHome" width="600" height="1298" alt="" fetchpriority="high" />
+            <img
+              data-src="/nuqta/screens/{lang}/home.webp"
+              data-i18n-alt="altHome"
+              width="600"
+              height="1298"
+              alt="شاشة من تطبيق نُقْطَة: الرئيسية، صافي حسابك وآخر المعاملات"
+              fetchpriority="high"
+            />
           </div>
         </div>
       </section>
 
       <section class="wrap" id="features">
-        <h2 data-i18n="featTitle"></h2>
+        <h2 data-i18n="featTitle">كل اللي محتاجه عشان تفتكر</h2>
         <ul class="cards">
           <li class="card">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" />
-              <path d="M3 8h18M12 8v12M12 8c-2-4-6-4-6-1.5S10 8 12 8c2 0 6 1 6-1.5S14 4 12 8" />
+              <path
+                d="M3 8h18M12 8v12M12 8c-2-4-6-4-6-1.5S10 8 12 8c2 0 6 1 6-1.5S14 4 12 8"
+              />
             </svg>
-            <h3 data-i18n="f1h"></h3>
-            <p data-i18n="f1p"></p>
+            <h3 data-i18n="f1h">كل مناسبة في مكانها</h3>
+            <p data-i18n="f1p">فرح، خطوبة، سبوع: سجّل المناسبة واللي حصل فيها.</p>
           </li>
           <li class="card">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z" />
+              <path
+                d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"
+              />
             </svg>
-            <h3 data-i18n="f2h"></h3>
-            <p data-i18n="f2p"></p>
+            <h3 data-i18n="f2h">حسابك مع كل شخص</h3>
+            <p data-i18n="f2p">اعرف على طول إنت ليك ولا عليك، وبكام.</p>
           </li>
           <li class="card">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
               <path d="M12 8v8M8 12h8" />
             </svg>
-            <h3 data-i18n="f3h"></h3>
-            <p data-i18n="f3p"></p>
+            <h3 data-i18n="f3h">معاملة في ثواني</h3>
+            <p data-i18n="f3p">اختار الشخص والمناسبة واكتب المبلغ، وخلاص.</p>
           </li>
           <li class="card">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z" />
               <path d="M12 11v5M9.5 13.5 12 11l2.5 2.5" />
             </svg>
-            <h3 data-i18n="f4h"></h3>
-            <p data-i18n="f4p"></p>
+            <h3 data-i18n="f4h">نسخة على Drive بتاعك</h3>
+            <p data-i18n="f4p">نسخة اختيارية مخفية، ترجّعها على موبايل جديد.</p>
           </li>
         </ul>
       </section>
 
       <section class="wrap" id="screens">
-        <h2 data-i18n="shotsTitle"></h2>
+        <h2 data-i18n="shotsTitle">من جوّه التطبيق</h2>
         <div class="shots">
           <figure class="shot">
-            <div class="phone"><img data-src="/nuqta/screens/{lang}/home.webp" data-i18n-alt="altHome" width="600" height="1298" alt="" loading="lazy" decoding="async" /></div>
-            <figcaption data-i18n="capHome"></figcaption>
+            <div class="phone">
+              <img
+                data-src="/nuqta/screens/{lang}/home.webp"
+                data-i18n-alt="altHome"
+                width="600"
+                height="1298"
+                alt="شاشة من تطبيق نُقْطَة: الرئيسية، صافي حسابك وآخر المعاملات"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption data-i18n="capHome">الرئيسية</figcaption>
           </figure>
           <figure class="shot">
-            <div class="phone"><img data-src="/nuqta/screens/{lang}/person.webp" data-i18n-alt="altPerson" width="600" height="1298" alt="" loading="lazy" decoding="async" /></div>
-            <figcaption data-i18n="capPerson"></figcaption>
+            <div class="phone">
+              <img
+                data-src="/nuqta/screens/{lang}/person.webp"
+                data-i18n-alt="altPerson"
+                width="600"
+                height="1298"
+                alt="شاشة من تطبيق نُقْطَة: صفحة الشخص، كل اللي بينك وبينه"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption data-i18n="capPerson">صفحة الشخص</figcaption>
           </figure>
           <figure class="shot">
-            <div class="phone"><img data-src="/nuqta/screens/{lang}/add.webp" data-i18n-alt="altAdd" width="600" height="1298" alt="" loading="lazy" decoding="async" /></div>
-            <figcaption data-i18n="capAdd"></figcaption>
+            <div class="phone">
+              <img
+                data-src="/nuqta/screens/{lang}/add.webp"
+                data-i18n-alt="altAdd"
+                width="600"
+                height="1298"
+                alt="شاشة من تطبيق نُقْطَة: تسجيل معاملة جديدة"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption data-i18n="capAdd">معاملة جديدة</figcaption>
           </figure>
           <figure class="shot">
-            <div class="phone"><img data-src="/nuqta/screens/{lang}/occasions.webp" data-i18n-alt="altOccasions" width="600" height="1298" alt="" loading="lazy" decoding="async" /></div>
-            <figcaption data-i18n="capOccasions"></figcaption>
+            <div class="phone">
+              <img
+                data-src="/nuqta/screens/{lang}/occasions.webp"
+                data-i18n-alt="altOccasions"
+                width="600"
+                height="1298"
+                alt="شاشة من تطبيق نُقْطَة: سجل المناسبات"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption data-i18n="capOccasions">المناسبات</figcaption>
           </figure>
           <figure class="shot">
-            <div class="phone"><img data-src="/nuqta/screens/{lang}/backup.webp" data-i18n-alt="altBackup" width="600" height="1298" alt="" loading="lazy" decoding="async" /></div>
-            <figcaption data-i18n="capBackup"></figcaption>
+            <div class="phone">
+              <img
+                data-src="/nuqta/screens/{lang}/backup.webp"
+                data-i18n-alt="altBackup"
+                width="600"
+                height="1298"
+                alt="شاشة من تطبيق نُقْطَة: حسابك والنسخة الاحتياطية على Google Drive"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption data-i18n="capBackup">النسخة الاحتياطية</figcaption>
           </figure>
         </div>
       </section>
 
       <section class="wrap" id="privacy">
         <div class="priv">
-          <h2 data-i18n="privTitle"></h2>
-          <p data-i18n="privLine"></p>
-          <a class="btn" href="/nuqta/privacy/" data-i18n="privBtn"></a>
+          <h2 data-i18n="privTitle">بياناتك على موبايلك</h2>
+          <p data-i18n="privLine">
+            مفيش حساب ولا تتبّع، والنسخة الاحتياطية في Google Drive بتاعك إنت.
+          </p>
+          <a class="btn" href="/nuqta/privacy/" data-i18n="privBtn"
+            >اقرا سياسة الخصوصية</a
+          >
         </div>
       </section>
     </main>
 
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <div>
+          <a class="brand" href="/nuqta/"
+            ><img src="/nuqta/assets/icon-192.png" width="32" height="32" alt="" /><span
+              data-i18n="brand"
+              >نُقْطَة</span
+            ></a
+          >
+          <p data-i18n="footTag">دفتر النقوط بتاعك. تطبيق أندرويد.</p>
+        </div>
+        <div>
+          <h2 data-i18n="footLinks">روابط</h2>
+          <ul>
+            <li>
+              <a class="tlink" href="/nuqta/#features" data-i18n="navFeatures">المزايا</a>
+            </li>
+            <li>
+              <a class="tlink" href="/nuqta/privacy/" data-i18n="navPrivacy">الخصوصية</a>
+            </li>
+            <li>
+              <a
+                class="tlink"
+                href="https://play.google.com/store/apps/details?id=com.nuqta.app"
+                data-i18n="footPlay"
+                >Google Play</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 data-i18n="footContact">تواصل معانا</h2>
+          <a class="tlink" href="mailto:baha2.youssef@gmail.com" dir="ltr"
+            >baha2.youssef@gmail.com</a
+          >
+          <p dir="ltr" data-i18n="footCopy">© 2026 Bahaa Youssof</p>
+        </div>
+      </div>
+    </footer>
+
     <script>
+      // Arabic text lives in the markup above; site.js reads it from there.
       window.NUQTA_DICT = {
         ar: {
           title: "نُقْطَة: دفتر النقوط بتاعك",
           desc: "نُقْطَة تطبيق أندرويد لتسجيل النقوط في المناسبات، واعرف مين ليك ومين عليك.",
-          heroTitle: "دفتر النقوط بتاعك",
-          heroSub: "سجّل النقوط اللي بتدّيها واللي بتاخدها، واعرف مين ليك ومين عليك.",
-          heroCta: "حمّل التطبيق",
-          heroLink: "إزاي بنحافظ على بياناتك",
-          chipOffline: "بيشتغل من غير نت",
-          chipLangs: "عربي وإنجليزي",
-          chipNoAds: "من غير إعلانات",
-          featTitle: "كل اللي محتاجه عشان تفتكر",
-          f1h: "كل مناسبة في مكانها",
-          f1p: "فرح، خطوبة، سبوع: سجّل المناسبة واللي حصل فيها.",
-          f2h: "حسابك مع كل شخص",
-          f2p: "اعرف على طول إنت ليك ولا عليك، وبكام.",
-          f3h: "معاملة في ثواني",
-          f3p: "اختار الشخص والمناسبة واكتب المبلغ، وخلاص.",
-          f4h: "نسخة على Drive بتاعك",
-          f4p: "نسخة اختيارية مخفية، ترجّعها على موبايل جديد.",
-          shotsTitle: "من جوّه التطبيق",
-          capHome: "الرئيسية",
-          capPerson: "صفحة الشخص",
-          capAdd: "معاملة جديدة",
-          capOccasions: "المناسبات",
-          capBackup: "النسخة الاحتياطية",
-          altHome: "شاشة من تطبيق نُقْطَة: الرئيسية، صافي حسابك وآخر المعاملات",
-          altPerson: "شاشة من تطبيق نُقْطَة: صفحة الشخص، كل اللي بينك وبينه",
-          altAdd: "شاشة من تطبيق نُقْطَة: تسجيل معاملة جديدة",
-          altOccasions: "شاشة من تطبيق نُقْطَة: سجل المناسبات",
-          altBackup: "شاشة من تطبيق نُقْطَة: حسابك والنسخة الاحتياطية على Google Drive",
-          privTitle: "بياناتك على موبايلك",
-          privLine: "مفيش حساب ولا تتبّع، والنسخة الاحتياطية في Google Drive بتاعك إنت.",
-          privBtn: "اقرا سياسة الخصوصية",
         },
         en: {
           title: "Nuqta: Your gift-money book",
@@ -337,7 +510,8 @@
           altOccasions: "A Nuqta app screen: your occasions",
           altBackup: "A Nuqta app screen: your account and Google Drive backup",
           privTitle: "Your data stays on your phone",
-          privLine: "No account, no tracking. Backup is optional and goes to your own Google Drive.",
+          privLine:
+            "No account, no tracking. Backup is optional and goes to your own Google Drive.",
           privBtn: "Read the privacy policy",
         },
       };

@@ -10,6 +10,11 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    // One stylesheet, linked from index.html: the prerendered sections must be
+    // styled on first paint, not after their lazy JS chunk loads.
+    cssCodeSplit: false,
+  },
   css: {
     preprocessorOptions: {
       scss: {
