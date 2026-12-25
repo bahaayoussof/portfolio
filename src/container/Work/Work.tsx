@@ -68,12 +68,14 @@ const Work = () => {
                 <button
                   className={`tab-btn ${activeTab === "overview" ? "active" : ""}`}
                   onClick={() => setActiveTab("overview")}
+                  aria-pressed={activeTab === "overview"}
                 >
                   Overview
                 </button>
                 <button
                   className={`tab-btn ${activeTab === "architecture" ? "active" : ""}`}
                   onClick={() => setActiveTab("architecture")}
+                  aria-pressed={activeTab === "architecture"}
                 >
                   Architecture
                 </button>

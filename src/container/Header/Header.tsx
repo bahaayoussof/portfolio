@@ -115,6 +115,7 @@ const Header = () => {
               <button
                 className={`hud-tab-btn ${hudTab === "code" ? "active" : ""}`}
                 onClick={() => setHudTab("code")}
+                aria-pressed={hudTab === "code"}
               >
                 <IconCode size={13} />
                 <span>engineer.ts</span>
@@ -122,6 +123,7 @@ const Header = () => {
               <button
                 className={`hud-tab-btn ${hudTab === "metrics" ? "active" : ""}`}
                 onClick={() => setHudTab("metrics")}
+                aria-pressed={hudTab === "metrics"}
               >
                 <IconChartBar size={13} />
                 <span>telemetry.stats</span>
