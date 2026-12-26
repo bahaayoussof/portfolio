@@ -52,10 +52,36 @@ const fonts = [
   )
   .join("");
 
+const libraryEdits = [
+  {
+    // At its end a list keeps the wheel and the finger, so the page behind stays still.
+    file: "react-native-web/dist/exports/ScrollView/index.js",
+    from: 'overflowY: "auto"',
+    to: 'overflowY: "auto", overscrollBehaviorY: "contain"',
+  },
+  {
+    // Animations always run in the browser here, so there is nothing to warn about.
+    file: "react-native-web/dist/vendor/react-native/Animated/NativeAnimatedHelper.js",
+    from: "_warnedMissingNativeAnimated = false",
+    to: "_warnedMissingNativeAnimated = true",
+  },
+];
+
 export default defineConfig({
   base: "./",
   plugins: [
     react(),
+    {
+      // The library's own code, for a phone that sits inside a page.
+      name: "inside-a-page",
+      enforce: "pre",
+      transform(code, id) {
+        const edit = libraryEdits.find(({ file }) => id.split("?")[0].endsWith(file));
+        if (!edit) return null;
+        if (!code.includes(edit.from)) this.error(`${edit.file} has changed`);
+        return code.replace(edit.from, edit.to);
+      },
+    },
     {
       // React Native reads `flex: 0` as "the size of the content"; CSS reads it as zero wide.
       name: "flex-zero",

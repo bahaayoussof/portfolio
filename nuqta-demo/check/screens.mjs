@@ -55,6 +55,8 @@ const press = async (want, r = doc.body) => {
     return;
   }
   hit.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
+  await wait(60);
+  w.__measure();
   await wait(420);
 };
 const type = async (el, v) => {
@@ -63,9 +65,22 @@ const type = async (el, v) => {
   el.dispatchEvent(new w.Event("input", { bubbles: true }));
   await wait(300);
 };
+/** Every list that scrolls up and down, and whether it keeps the scroll to itself. */
+const lists = () =>
+  [...top().querySelectorAll("*")]
+    .map((e) => w.getComputedStyle(e))
+    .filter((c) => c.overflowY === "auto" || c.overflowY === "scroll");
+const keeps = (name) =>
+  ok(
+    `${name}: the page behind stays still`,
+    lists().length > 0 &&
+      lists().every((c) => c.getPropertyValue("overscroll-behavior-y") === "contain"),
+    lists().length,
+  );
 ok("home", /Owed to you\|2,500\|You owe\|2,750/.test(text()));
 await press("People");
 ok("people", /All \(5\)/.test(text()) && /Mona Adel/.test(text()), text().slice(0, 330));
+keeps("People");
 await press("You owe (2)");
 ok("chip filters", /Sara Ali/.test(text()) && !/Karim/.test(text()));
 await press("All (5)");
@@ -80,8 +95,10 @@ await wait(300);
 ok("back to people", /All \(5\)/.test(text()));
 await press("Transactions");
 ok("transactions", /Omar Tarek/.test(text()), text().slice(0, 300));
+keeps("Transactions");
 await press("Occasions");
 ok("occasions", /Nada's engagement/.test(text()), text().slice(0, 300));
+keeps("Occasions");
 await press("Karim's wedding");
 ok(
   "occasion page",
@@ -92,6 +109,7 @@ await press("Back");
 await wait(300);
 await press("Settings");
 ok("settings", /Appearance/.test(text()), text().slice(0, 300));
+keeps("Settings");
 await press("Light");
 ok("light", doc.documentElement.dataset.scheme === "light");
 await press("Dark");
@@ -111,6 +129,7 @@ await press("Transaction");
 await wait(500);
 ok("add form", /Amount/.test(text()), text().slice(0, 300));
 const inp = top().querySelector("input");
+keeps("Add form");
 await type(inp, "700");
 await press("Person, ", top());
 console.log("   person sheet", text(doc.body).slice(-120));
@@ -173,4 +192,4 @@ ok(
 );
 console.log(errs.length ? [...new Set(errs)].slice(0, 8).join("\n--\n") : "no errors");
 console.log(bad ? bad + " failed" : "all passed");
-process.exit(bad ? 1 : 0);
+process.exit(bad || errs.length ? 1 : 0);

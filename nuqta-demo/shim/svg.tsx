@@ -30,6 +30,8 @@ const make = (tag: string) => {
     for (const k in p) {
       const v = p[k];
       if (skip.has(k) || v === undefined) continue;
+      // A card in a hidden tab is 0 wide, and a gradient worked out from that is not a number.
+      if (Number.isNaN(v)) continue;
       if (k === "id") out.id = scope + v;
       else if (typeof v === "string" && v.includes("url(#"))
         out[k] = v.replace(/url\(#/g, `url(#${scope}`);
