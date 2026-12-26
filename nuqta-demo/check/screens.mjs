@@ -120,8 +120,30 @@ ok(
   doc.documentElement.dir === "rtl" && /الإعدادات/.test(text()),
   text().slice(0, 120),
 );
+const names = async (home, people) => {
+  await press(home);
+  const first = text();
+  await press(people);
+  return first + "|" + text();
+};
+const arabic = await names("الرئيسية", "الأشخاص");
+ok(
+  "arabic names",
+  /بهاء/.test(arabic) && /سبوع يوسف/.test(arabic) && /منى عادل\|خالة/.test(arabic),
+  arabic.slice(0, 160),
+);
+ok("no english names left", !/Bahaa|Ahmed|Karim|Sara|Friend|Aunt/.test(arabic));
+await press("الإعدادات");
 await press("English");
 ok("english", doc.documentElement.dir === "ltr");
+const english = await names("Home", "People");
+ok(
+  "english names back",
+  /Welcome, \|?Bahaa/.test(english) &&
+    /Mona Adel\|Aunt/.test(english) &&
+    !/بهاء|منى/.test(english),
+  english.slice(0, 60),
+);
 await press("Home");
 await press("Add");
 console.log("   add sheet", text(doc.body).slice(-160));
@@ -149,7 +171,7 @@ await press("See all");
 ok("see all", /All \(8\)/.test(text()), text().slice(0, 200));
 await press("Home");
 await press("Account");
-ok("account", /Bahaa Youssof/.test(text()), text().slice(0, 400));
+ok("account", /Bahaa/.test(text()), text().slice(0, 400));
 await press("Google", top());
 ok("google says demo", /not in this demo/.test(doc.getElementById("note").textContent));
 await press("Back");

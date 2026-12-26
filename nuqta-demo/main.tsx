@@ -6,6 +6,7 @@ import { View, systemScheme } from "react-native";
 import AppLayout from "./app/app/(app)/_layout";
 import { PreferencesGate } from "./app/features/settings/PreferencesGate";
 import "./app/i18n";
+import { speak } from "./shim/localStore";
 import "./phone.css";
 
 const client = new QueryClient();
@@ -33,6 +34,8 @@ const Demo = () => {
   useEffect(() => {
     document.documentElement.dir = dir;
     document.documentElement.lang = i18n.language;
+    speak(i18n.language);
+    void client.invalidateQueries();
   }, [dir, i18n.language]);
   return (
     <QueryClientProvider client={client}>
