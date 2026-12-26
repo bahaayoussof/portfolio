@@ -6,7 +6,7 @@
   "nuqta": {
     "repository": "https://github.com/bahaayoussof/Nuqta.git",
     "branch": "release/1.1.0",
-    "commit": "0dce6efcb2721ff6dff5a82b19983e783da64881"
+    "commit": "308ebb17216ed49d22d856e6b8535ba82950f940"
   },
   "scripts": {
     "app": "node get-app.mjs",

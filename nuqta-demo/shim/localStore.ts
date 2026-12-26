@@ -2,7 +2,7 @@
 // phone's SQLite file. The repositories, hooks and screens above it are the app's own.
 import { deriveBalanceFromTotals, type BalanceStatus } from "@/lib/balance";
 import { normalizeForSearch } from "@/lib/search";
-import { seed } from "./seed";
+import { inLanguage, OWNER, seed } from "./seed";
 
 type Row = {
   id: string;
@@ -17,7 +17,24 @@ export const LIST_PAGE_SIZE = 50;
 export const DEFAULT_PROFILE = { displayName: null as string | null, currency: "EGP" };
 
 const T: Record<Entity, Row[]> = seed();
-let owner = { ...DEFAULT_PROFILE, displayName: "Bahaa Youssof" as string | null };
+const made = new Set([...T.person, ...T.occasion].map((r) => r.id));
+let owner = { ...DEFAULT_PROFILE, displayName: OWNER as string | null };
+/** Puts the made-up names in this language, but for those the visitor changed. */
+export const speak = (lang: string) => {
+  for (const [e, fields] of [
+    ["person", ["name", "relationship"]],
+    ["occasion", ["title"]],
+  ] as const)
+    T[e] = T[e].map((r) =>
+      made.has(r.id)
+        ? { ...r, ...Object.fromEntries(fields.map((f) => [f, inLanguage(r[f], lang)])) }
+        : r,
+    );
+  owner = {
+    ...owner,
+    displayName: inLanguage(owner.displayName, lang) as string | null,
+  };
+};
 let clock = 0;
 const stamp = () => new Date(Date.now() + clock++).toISOString();
 const live = (e: Entity) => T[e].filter((r) => r.archived_at === null);

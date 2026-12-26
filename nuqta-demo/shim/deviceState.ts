@@ -2,6 +2,7 @@ export const EMPTY_BACKUP_STATE = {
   linkedEmail: null,
   linkedName: null,
   linkedPhoto: null,
+  signedOutName: null,
   lastSyncedFileId: null,
   lastSuccessAt: null,
   lastAttemptAt: null,

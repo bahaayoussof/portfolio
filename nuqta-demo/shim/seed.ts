@@ -5,22 +5,67 @@ const day = (back: number) => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 let n = 0;
+// The names follow the language: the one the page opens the demo in (#ar), then the app's own.
+const ar = document.documentElement.lang === "ar";
+const pairs: [en: string, ar: string][] = [];
+const t = (...pair: [en: string, ar: string]) => {
+  pairs.push(pair);
+  return pair[ar ? 1 : 0];
+};
+/** A made-up word in the other language. Anything the visitor typed stays as it is. */
+export const inLanguage = (word: unknown, lang: string) => {
+  const pair = pairs.find((p) => p.includes(word as string));
+  return pair ? pair[lang === "ar" ? 1 : 0] : word;
+};
+export const OWNER = t("Bahaa", "بهاء");
 const row = <X extends object>(id: string, x: X) => {
   const at = new Date(Date.now() - 9e9 + n++ * 6e4).toISOString();
   return { id, archived_at: null, created_at: at, updated_at: at, notes: null, ...x };
 };
 export const seed = () => ({
   person: [
-    row("p1", { name: "Ahmed Mahmoud", phone: null, relationship: "Friend" }),
-    row("p2", { name: "Karim Hassan", phone: null, relationship: "Cousin" }),
-    row("p3", { name: "Sara Ali", phone: null, relationship: "Colleague" }),
-    row("p4", { name: "Omar Tarek", phone: null, relationship: "Neighbour" }),
-    row("p5", { name: "Mona Adel", phone: null, relationship: "Aunt" }),
+    row("p1", {
+      name: t("Ahmed Mahmoud", "أحمد محمود"),
+      phone: null,
+      relationship: t("Friend", "صاحب"),
+    }),
+    row("p2", {
+      name: t("Karim Hassan", "كريم حسن"),
+      phone: null,
+      relationship: t("Cousin", "ابن عم"),
+    }),
+    row("p3", {
+      name: t("Sara Ali", "سارة علي"),
+      phone: null,
+      relationship: t("Colleague", "زميلة"),
+    }),
+    row("p4", {
+      name: t("Omar Tarek", "عمر طارق"),
+      phone: null,
+      relationship: t("Neighbour", "جار"),
+    }),
+    row("p5", {
+      name: t("Mona Adel", "منى عادل"),
+      phone: null,
+      relationship: t("Aunt", "خالة"),
+    }),
   ],
   occasion: [
-    row("o1", { title: "Karim's wedding", type: "wedding", occasion_date: day(16) }),
-    row("o2", { title: "Yousef's newborn", type: "newborn", occasion_date: day(34) }),
-    row("o3", { title: "Nada's engagement", type: "engagement", occasion_date: day(69) }),
+    row("o1", {
+      title: t("Karim's wedding", "فرح كريم"),
+      type: "wedding",
+      occasion_date: day(16),
+    }),
+    row("o2", {
+      title: t("Yousef's newborn", "سبوع يوسف"),
+      type: "newborn",
+      occasion_date: day(34),
+    }),
+    row("o3", {
+      title: t("Nada's engagement", "خطوبة ندى"),
+      type: "engagement",
+      occasion_date: day(69),
+    }),
   ],
   transaction: [
     row("t7", {

@@ -21,5 +21,6 @@ npm run check  # opens every screen, adds, edits and deletes records
 
 - `app/` is Nuqta's code, unchanged. `react-native-web` draws it.
 - `shim/` stands in for what only a phone has. Records live in memory (`localStore.ts`) and start from made-up people (`seed.ts`), so a reload starts over.
+- The made-up names follow the app's language, but for the ones a visitor changed. `#ar` in the address opens the demo in Arabic, `#light` in the light theme, `#ar-light` in both.
 - Google Drive, mail, sharing, photos and sheets need the phone. They show a short note instead.
 - The build leaves out the contact address, and fails if one is still in the output.
