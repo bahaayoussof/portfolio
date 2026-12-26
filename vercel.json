@@ -2,6 +2,38 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "redirects": [
+    {
+      "source": "/nuqta",
+      "destination": "https://nuqta.bahaa.qzz.io/",
+      "permanent": true
+    },
+    {
+      "source": "/nuqta/",
+      "destination": "https://nuqta.bahaa.qzz.io/",
+      "permanent": true
+    },
+    {
+      "source": "/nuqta/index.html",
+      "destination": "https://nuqta.bahaa.qzz.io/",
+      "permanent": true
+    },
+    {
+      "source": "/nuqta/privacy",
+      "destination": "https://nuqta.bahaa.qzz.io/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/nuqta/privacy/",
+      "destination": "https://nuqta.bahaa.qzz.io/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/nuqta/privacy/index.html",
+      "destination": "https://nuqta.bahaa.qzz.io/privacy/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
