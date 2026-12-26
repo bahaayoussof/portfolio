@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { IncomingMessage, ServerResponse } from "node:http";
 import { Resend } from "resend";
 import {
   collectContactErrors,
@@ -8,6 +8,14 @@ import {
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 type ContactPayload = ContactFormValues;
+
+// The parts of Vercel's request/response helpers used here. @vercel/node would add
+// its whole build toolchain (and its advisories) just for these two types.
+type VercelRequest = IncomingMessage & { body?: unknown };
+type VercelResponse = ServerResponse & {
+  status(code: number): VercelResponse;
+  json(body: unknown): VercelResponse;
+};
 
 interface ApiError {
   error: string;
