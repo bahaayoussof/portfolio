@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" data-system="dark" data-scheme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nuqta demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <script>
+      if (location.hash === "#light")
+        document.documentElement.dataset.system =
+          document.documentElement.dataset.scheme = "light";
+    </script>
+  </head>
+  <body>
+    <div id="bar" aria-hidden="true"><span>9:41</span><span>100%</span></div>
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

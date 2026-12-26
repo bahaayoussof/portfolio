@@ -1,0 +1,136 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #0b0f17;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-scheme="light"],
+html[data-scheme="light"] body {
+  background: #edf1f6;
+}
+#root {
+  display: flex;
+  position: relative;
+}
+.page {
+  animation: in 0.28s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+.page.fade {
+  animation-name: fade;
+}
+.page.out {
+  animation: out 0.24s ease both;
+}
+@keyframes in {
+  from {
+    transform: translateX(28%);
+    opacity: 0;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes out {
+  to {
+    transform: translateX(28%);
+    opacity: 0;
+  }
+}
+[dir="rtl"] .page:not(.fade) {
+  animation-name: inr;
+}
+[dir="rtl"] .page.out {
+  animation-name: outr;
+}
+@keyframes inr {
+  from {
+    transform: translateX(-28%);
+    opacity: 0;
+  }
+}
+@keyframes outr {
+  to {
+    transform: translateX(-28%);
+    opacity: 0;
+  }
+}
+#bar {
+  position: fixed;
+  z-index: 9;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  padding: 9px 26px 0;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  font:
+    600 13px/18px system-ui,
+    sans-serif;
+  color: #f8fafc;
+  pointer-events: none;
+  direction: ltr;
+}
+html[data-scheme="light"] #bar {
+  color: #0f172a;
+}
+#note {
+  position: fixed;
+  z-index: 99;
+  left: 16px;
+  right: 16px;
+  bottom: 88px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #22c55e;
+  color: #04210f;
+  font:
+    600 13px/1.4 system-ui,
+    sans-serif;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: 0.2s;
+  pointer-events: none;
+}
+#note[data-on="1"] {
+  opacity: 1;
+  transform: none;
+}
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .page.out {
+    animation: none !important;
+  }
+}
+body {
+  user-select: none;
+  -webkit-user-select: none;
+}
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+input:focus,
+textarea:focus {
+  outline: none;
+}
+@supports (-webkit-touch-callout: none) {
+  input:not([style*="font-size"]),
+  textarea {
+    font-size: 16px !important;
+  }
+}

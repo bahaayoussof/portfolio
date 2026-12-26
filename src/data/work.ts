@@ -1,39 +1,22 @@
 import { images } from "../constants";
-import type { FlagshipProject, StudioProject } from "../types/work";
-
-export const flagshipProject: FlagshipProject = {
-  id: "customer-support-crm",
-  title: "Customer Support CRM",
-  subtitle: "Omnichannel Customer Support & AI Operations Platform",
-  category: "Full-Stack Customer Support Platform",
-  description:
-    "A multilingual full-stack customer support platform that unifies ticket management, customer operations, team workflows, SLA tracking, realtime messaging, reporting, and communication across Web, Email, SMS, WhatsApp, Live Chat, and AI-powered support.",
-  architecture:
-    "React 19 and TypeScript frontend with TanStack Query, Node.js and Express APIs, Prisma ORM, PostgreSQL, JWT authentication, RBAC and team-scoped authorization, realtime SSE events, secure webhooks, and adapter-based integrations for Email, WhatsApp, SMS, AI, and storage providers.",
-  impact:
-    "Built a role-aware support system with AI-generated ticket summaries, suggested replies, knowledge-base-grounded assistance, team routing, SLA automation, realtime updates, and unified omnichannel ticket workflows.",
-  projectLink: "https://crm-bahaa.vercel.app/",
-  codeLink: "https://github.com/bahaayoussof/crm",
-  imageUrl: images.crm,
-  imageWidth: 1672,
-  imageHeight: 941,
-  techStack: [
-    "React 19",
-    "TypeScript",
-    "Node.js",
-    "Express",
-    "PostgreSQL",
-    "Prisma",
-    "TanStack Query",
-  ],
-  metrics: [
-    { label: "User Roles", value: "4 Roles" },
-    { label: "Support Channels", value: "6 Channels" },
-    { label: "Architecture", value: "Full Stack" },
-  ],
-};
+import type { StudioProject } from "../types/work";
 
 export const studioProjects: StudioProject[] = [
+  {
+    id: "customer-support-crm",
+    title: "Customer Support CRM",
+    category: "Full-Stack Customer Support Platform",
+    description:
+      "A multilingual full-stack customer support platform that unifies ticket management, team workflows, SLA tracking, realtime messaging, and reporting across Web, Email, SMS, WhatsApp, and Live Chat.",
+    projectLink: "https://crm-bahaa.vercel.app/",
+    codeLink: "https://github.com/bahaayoussof/crm",
+    imageUrl: images.crm,
+    imageWidth: 1672,
+    imageHeight: 941,
+    tags: ["React 19", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma"],
+    highlight:
+      "AI-generated ticket summaries, suggested replies, team routing, and SLA automation.",
+  },
   {
     id: "resumind",
     title: "Resumind — AI Resume Analyzer",
