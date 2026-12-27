@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { IconArrowUpRight, IconBrandGithub } from "@tabler/icons-react";
+import { IconArrowUpRight, IconBrandGithub, IconDownload } from "@tabler/icons-react";
 import homeDark from "../../assets/nuqta/home-dark.webp";
 import homeLight from "../../assets/nuqta/home-light.webp";
+import { latestApk, RELEASES_PAGE } from "./nuqtaDownload";
 import { WORDMARK } from "./nuqtaWordmark";
 import "./NuqtaStage.scss";
 
@@ -16,15 +17,24 @@ type Step = "closed" | "opening" | "open" | "failed";
 const siteTheme = () =>
   document.documentElement.dataset.theme === "light" ? "light" : "dark";
 
-const Links = () => (
+/** The APK once it is known: a press then downloads it. Until then, the page that holds it. */
+const Links = ({ apk }: { apk: string | null }) => (
   <div className="btns">
     <a
       className="b1"
-      href="https://bahaa.qzz.io/nuqta/"
+      href={apk ?? RELEASES_PAGE}
+      {...(apk ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+    >
+      <IconDownload size={18} />
+      <span>Download APK</span>
+    </a>
+    <a
+      className="b2"
+      href="https://nuqta.bahaa.qzz.io/"
       target="_blank"
       rel="noopener noreferrer"
     >
-      <span>See the app</span>
+      <span>Website</span>
       <IconArrowUpRight size={18} />
     </a>
     <a
@@ -52,6 +62,8 @@ const NuqtaStage = () => {
   const [run, setRun] = useState({ id: 0, src: "" });
   const screen = useRef<HTMLDivElement>(null);
   const app = useRef<HTMLIFrameElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [apk, setApk] = useState<string | null>(null);
 
   const open = useCallback(() => {
     setRun(({ id }) => ({ id: id + 1, src: `${APP_URL}#${siteTheme()}` }));
@@ -74,6 +86,27 @@ const NuqtaStage = () => {
     const timer = window.setTimeout(() => setStep("failed"), OPEN_TIMEOUT_MS);
     return () => window.clearTimeout(timer);
   }, [step, run]);
+
+  // Asked once, when the section comes near: most of the page needs nothing from GitHub.
+  useEffect(() => {
+    if (!stage.current) return;
+    const asking = new AbortController();
+    const observer = new IntersectionObserver(
+      (seen) => {
+        if (!seen.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+        void latestApk(asking.signal).then((url) => {
+          if (!asking.signal.aborted) setApk(url);
+        });
+      },
+      { rootMargin: "600px 0px" },
+    );
+    observer.observe(stage.current);
+    return () => {
+      observer.disconnect();
+      asking.abort();
+    };
+  }, []);
 
   // The app follows the site's theme until the visitor picks one inside it.
   useEffect(() => {
@@ -102,7 +135,7 @@ const NuqtaStage = () => {
   }, []);
 
   return (
-    <div className="nqs">
+    <div className="nqs" ref={stage}>
       <div className="glow" />
       <svg className="wm" viewBox="38 38 294.72 177.17" aria-hidden="true">
         <path fill="currentColor" fillRule="evenodd" d={WORDMARK} />
@@ -152,7 +185,7 @@ const NuqtaStage = () => {
               </p>
             )}
           </div>
-          <Links />
+          <Links apk={apk} />
           <Made />
         </div>
 
@@ -208,7 +241,7 @@ const NuqtaStage = () => {
       </div>
 
       <div className="end">
-        <Links />
+        <Links apk={apk} />
         <Made />
       </div>
     </div>

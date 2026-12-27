@@ -29,8 +29,9 @@ export const sendSupportMessage = async () => {
   return "cancelled";
 };
 export default { expoConfig: { version: "1.1.0" }, nativeAppVersion: "1.1.0" };
-export const UpdateBanner = () => null;
-export const ApkUpdateCard = () => null;
+export const UpdateSheet = () => null;
+export const UpdateRunner = () => null;
+export const useHomeBusy = () => false;
 export const isEmbeddedLaunch = true;
 export const updateId = null;
 export const createdAt = null;

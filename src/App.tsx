@@ -1,4 +1,5 @@
 import { Suspense, lazy } from "react";
+import { MotionConfig } from "framer-motion";
 import { Toaster } from "react-hot-toast";
 import { Navbar, Loader } from "./components";
 import { ThemeProvider } from "./context/theme";
@@ -13,26 +14,28 @@ const Footer = lazy(() => import("./container/Footer/Footer"));
 
 const App = () => {
   return (
-    <ThemeProvider>
-      <div className="app bg-grid-pattern">
-        <Navbar />
-        <Suspense fallback={<Loader />}>
-          <main>
-            <Header />
-            <Suspense fallback={null}>
-              <Work />
-            </Suspense>
-            <Suspense fallback={null}>
-              <Experience />
-            </Suspense>
-            <Suspense fallback={null}>
-              <Footer />
-            </Suspense>
-          </main>
-        </Suspense>
-        <Toaster position="bottom-right" />
-      </div>
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <div className="app bg-grid-pattern">
+          <Navbar />
+          <Suspense fallback={<Loader />}>
+            <main>
+              <Header />
+              <Suspense fallback={null}>
+                <Work />
+              </Suspense>
+              <Suspense fallback={null}>
+                <Experience />
+              </Suspense>
+              <Suspense fallback={null}>
+                <Footer />
+              </Suspense>
+            </main>
+          </Suspense>
+          <Toaster position="bottom-right" />
+        </div>
+      </ThemeProvider>
+    </MotionConfig>
   );
 };
 

@@ -16,8 +16,8 @@ const swap = {
   "@/services/sheetExport/sheetExportService": "./shim/sheetExportService.ts",
 };
 const silent = [
-  "@/features/updates/UpdateBanner",
-  "@/features/updates/ApkUpdateCard",
+  "@/features/updates/UpdateSheet",
+  "@/features/updates/UpdateRunner",
   "@/services/diagnostics/sentry",
   "@/services/backup/connectivity",
   "@/services/support/supportSender",
@@ -101,7 +101,7 @@ export default defineConfig({
               .replace(/\\n(Email|البريد الإلكتروني): \[[^\]]+\]\(mailto:[^)]+\)/g, "")
               .replace(/ addressed to [\w.]+@[\w.]+\w/g, " addressed to us")
               .replace(/ برسالة موجهة إلى [\w.]+@[\w.]+\w/g, " برسالة موجهة لنا")
-              .replace(/[\w.]+@gmail\.com/g, "bahaa.qzz.io/nuqta")
+              .replace(/[\w.]+@gmail\.com/g, "nuqta.bahaa.qzz.io")
           : null,
       generateBundle(_, files) {
         for (const f of Object.values(files)) {

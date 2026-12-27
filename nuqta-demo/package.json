@@ -5,8 +5,8 @@
   "description": "Nuqta's own screens as a web page, for the phone in the Work section",
   "nuqta": {
     "repository": "https://github.com/bahaayoussof/Nuqta.git",
-    "branch": "release/1.1.0",
-    "commit": "308ebb17216ed49d22d856e6b8535ba82950f940"
+    "branch": "master",
+    "commit": "c0b45ce498661a9e6cc4fd0907dd53419268f4de"
   },
   "scripts": {
     "app": "node get-app.mjs",
