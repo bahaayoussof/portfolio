@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-system="dark" data-scheme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nuqta demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <script>
+      // #light, #ar or #ar-light: the theme and language of the page around the demo.
+      var opts = location.hash.slice(1).split("-");
+      if (opts.indexOf("light") >= 0)
+        document.documentElement.dataset.system =
+          document.documentElement.dataset.scheme = "light";
+      if (opts.indexOf("ar") >= 0) {
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
+      }
+    </script>
+  </head>
+  <body>
+    <div id="bar" aria-hidden="true"><span>9:41</span><span>100%</span></div>
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>
