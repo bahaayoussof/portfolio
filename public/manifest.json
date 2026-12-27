@@ -10,7 +10,7 @@
   ],
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#f0857a",
-  "background_color": "#0b0f17",
+  "theme_color": "#ed6f63",
+  "background_color": "#09090b",
   "description": "Portfolio of Bahaa Youssof, Frontend Engineer building React, TypeScript, and React Native applications."
 }
