@@ -185,6 +185,7 @@ const Work = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="overlay-btn"
+                        aria-label={`Live: ${project.title}`}
                       >
                         Live
                         <IconArrowUpRight size={18} />
@@ -195,6 +196,7 @@ const Work = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="overlay-btn"
+                      aria-label={`Repo: ${project.title}`}
                     >
                       <IconBrandGithub size={18} />
                       Repo

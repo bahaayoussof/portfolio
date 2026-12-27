@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import {
   IconArrowRight,
   IconTerminal2,
@@ -22,46 +21,26 @@ const Header = () => {
 
       <div className="studio-hero-container">
         {/* Identity badge doubles as the page's single H1 (name + role) */}
-        <motion.h1
-          className="hero-tag-badge"
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+        <h1 className="hero-tag-badge">
           <IconTerminal2 size={16} className="tag-icon" />
           <span>Bahaa Youssof // Frontend Engineer</span>
-        </motion.h1>
+        </h1>
 
         {/* Main Powerful Headline */}
-        <motion.p
-          className="hero-main-title"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
+        <p className="hero-main-title">
           Building <span className="text-gradient">high-quality interfaces</span> &
           scalable web applications.
-        </motion.p>
+        </p>
 
         {/* Supporting Subheading */}
-        <motion.p
-          className="hero-subtitle"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
+        <p className="hero-subtitle">
           Frontend Engineer specializing in React, Next.js, TypeScript, and React Native.
           Engineering SaaS and FinTech web applications, legal tech platforms, and
           high-volume POS payment systems.
-        </motion.p>
+        </p>
 
         {/* Action Buttons & Social Links */}
-        <motion.div
-          className="hero-actions"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
+        <div className="hero-actions">
           <a
             href="https://docs.google.com/document/d/1sFB48YhA56EVV90pBLlWGts-1O71cSAvuKz-9I2RZsw/edit?usp=sharing"
             target="_blank"
@@ -94,15 +73,10 @@ const Header = () => {
               );
             })}
           </div>
-        </motion.div>
+        </div>
 
         {/* Interactive Developer Telemetry HUD */}
-        <motion.div
-          className="hero-telemetry-hud"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-        >
+        <div className="hero-telemetry-hud">
           {/* Terminal Window Header */}
           <div className="hud-header">
             <div className="hud-controls">
@@ -165,7 +139,10 @@ const Header = () => {
                     <span className="ln">04</span>
                     <span className="code-line indent">
                       <span className="prop">currentRole</span>:{" "}
-                      <span className="str">&quot;Frontend Engineer @ AZM Squad&quot;</span>,
+                      <span className="str">
+                        &quot;Frontend Engineer @ AZM Squad&quot;
+                      </span>
+                      ,
                     </span>
                   </div>
                   <div className="code-row">
@@ -225,7 +202,7 @@ const Header = () => {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -21,16 +21,19 @@ export type ContactApiResponse = ContactSuccessResponse | ContactErrorResponse;
  * Sends a contact form submission to the serverless function.
  * API key is NEVER sent from the client — the server holds it.
  *
+ * @param honeypot value of the hidden field; only bots fill it, and the server drops those.
  * @throws {Error} with a user-friendly message on any failure.
  */
-export async function submitContact(values: ContactFormValues): Promise<void> {
+export async function submitContact(
+  values: ContactFormValues,
+  honeypot: string,
+): Promise<void> {
   const payload = {
     name: values.name.trim(),
     email: values.email.trim().toLowerCase(),
     subject: values.subject.trim(),
     message: values.message.trim(),
-    // Honeypot — intentionally empty; bots may fill this
-    _honey: "",
+    _honey: honeypot,
   };
 
   let response: Response;

@@ -52,6 +52,7 @@ const ContactForm = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const honeypot = String(new FormData(e.currentTarget).get("_honey") ?? "");
 
     // Mark all fields touched so errors appear on submit-with-empty-fields
     const allTouched: Partial<Record<FormField, boolean>> = {
@@ -73,7 +74,7 @@ const ContactForm = () => {
     setLoading(true);
 
     try {
-      await submitContact(values);
+      await submitContact(values, honeypot);
       showToast(
         "success",
         "Message delivered successfully! I'll be in touch soon.",

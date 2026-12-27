@@ -54,6 +54,42 @@
   text-align: center;
 }
 
+/* Entrance runs in CSS so the prerendered hero shows without waiting for JS. */
+.hero-tag-badge,
+.hero-main-title,
+.hero-subtitle,
+.hero-actions,
+.hero-telemetry-hud {
+  animation: heroIn 0.6s ease-out backwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.hero-main-title {
+  animation-delay: 0.1s;
+}
+
+.hero-subtitle {
+  animation-delay: 0.2s;
+}
+
+.hero-actions {
+  animation-delay: 0.3s;
+}
+
+.hero-telemetry-hud {
+  animation-delay: 0.4s;
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
 .hero-tag-badge {
   display: inline-flex;
   align-items: center;
