@@ -24,8 +24,8 @@
   height: 500px;
   background: radial-gradient(
     circle,
-    rgba(var(--accent-rgb), 0.12) 0%,
-    rgba(var(--accent-rgb), 0.03) 45%,
+    rgba(237, 111, 99, 0.12) 0%,
+    rgba(237, 111, 99, 0.03) 45%,
     transparent 70%
   );
   pointer-events: none;
@@ -98,8 +98,8 @@
       font-size: 0.65rem;
       font-weight: 700;
       color: var(--accent-light);
-      background: rgba(var(--accent-rgb), 0.1);
-      border: 1px solid rgba(var(--accent-rgb), 0.2);
+      background: rgba(237, 111, 99, 0.1);
+      border: 1px solid rgba(237, 111, 99, 0.2);
       padding: 0.15rem 0.5rem;
       border-radius: var(--radius-sm);
     }
