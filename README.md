@@ -40,7 +40,7 @@ A modern, high-performance portfolio website built with **React 19**, **TypeScri
 ```
 portfolio/
 ├── api/contact.ts          # Contact form endpoint (Vercel Function)
-├── public/                 # Static files, incl. the Nuqta page (public/nuqta)
+├── public/                 # Static files; public/nuqta keeps only the fonts (the Nuqta page now lives on nuqta.bahaa.qzz.io)
 ├── scripts/prerender.js    # Injects the prerendered homepage into dist/index.html
 ├── src/
 │   ├── assets/             # Project screenshots
