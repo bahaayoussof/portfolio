@@ -15,7 +15,7 @@ A modern, high-performance portfolio website built with **React 19**, **TypeScri
 - **Enhanced Light Mode Clarity**: High-contrast syntax colors, crisp slate containers, and polished card UI for light mode visitors.
 - **Flagship & Studio Project Showcase**: Highlighting _Resumind AI_, _Live-Docs_, and _Snapgram_ with interactive tabbed details, tech tags, and equal-width hover action buttons (`Live` & `Repo`).
 - **Detailed Experience & Projects Timeline**: Breakdown of corporate and FinTech engineering roles (_AZM Squad_, _Damen E-Payment_) showcasing 7+ production systems including Petrotrade Android POS, CIB Corporate Banking, and Damen Portal.
-- **Web3Forms Contact Integration**: Fully functional contact form powered by Web3Forms API with instant Toast notification feedback.
+- **Contact Form**: Serverless endpoint (`api/contact.ts`) that sends mail through Resend, with shared client/server validation and instant Toast feedback.
 - **Type-Safe Architecture & Lazy Loading**: 100% TypeScript implementation with code-splitting via React `Suspense` and `lazy` loading for optimal performance.
 
 ---
@@ -30,7 +30,7 @@ A modern, high-performance portfolio website built with **React 19**, **TypeScri
 | **Animations**     | Framer Motion                              |
 | **Icons**          | Tabler Icons React (`@tabler/icons-react`) |
 | **Notifications**  | React Hot Toast                            |
-| **Form Engine**    | Web3Forms API                              |
+| **Contact Form**   | Vercel Function + Resend                   |
 | **Deployment**     | Vercel                                     |
 
 ---
@@ -39,36 +39,22 @@ A modern, high-performance portfolio website built with **React 19**, **TypeScri
 
 ```
 portfolio/
-├── public/
-│   ├── favicon.ico
-│   └── index.html
+├── api/contact.ts          # Contact form endpoint (Vercel Function)
+├── public/                 # Static files, incl. the Nuqta page (public/nuqta)
+├── scripts/prerender.js    # Injects the prerendered homepage into dist/index.html
 ├── src/
-│   ├── assets/
-│   ├── components/
-│   │   ├── Loader/
-│   │   ├── Navbar/
-│   │   ├── NavigationDots.tsx
-│   │   ├── SocialMedia.tsx
-│   │   └── ToggleTheme.tsx
-│   ├── constants/
-│   ├── container/
-│   │   ├── Experience/
-│   │   ├── Footer/
-│   │   ├── Header/
-│   │   └── Work/
-│   ├── context/
-│   │   └── theme.tsx
-│   ├── types/
-│   ├── wrapper/
-│   ├── App.scss
-│   ├── App.tsx
-│   ├── data.tsx
-│   ├── index.css
+│   ├── assets/             # Project screenshots
+│   ├── components/         # Navbar, ContactForm, loader
+│   ├── container/          # Page sections: Header, Work, Experience, Footer
+│   ├── context/theme.tsx
+│   ├── data/               # Page content (projects, experience, hero, social)
+│   ├── services/           # Contact form request
+│   ├── shared/             # Validation shared by the form and the endpoint
+│   ├── entry-server.tsx    # Build-time prerender entry
 │   └── main.tsx
 ├── index.html
-├── vite.config.ts
-├── tsconfig.json
-└── package.json
+├── vercel.json             # Build settings and security headers
+└── vite.config.ts
 ```
 
 ---
@@ -77,7 +63,7 @@ portfolio/
 
 ### Prerequisites
 
-- **Node.js**: v18.0.0 or higher
+- **Node.js**: v20.19+ or v22.12+
 - **npm** or **yarn**
 
 ### Installation
@@ -101,6 +87,8 @@ portfolio/
    npm run dev
    ```
 
+   The contact form needs `RESEND_API_KEY` and `CONTACT_EMAIL` and runs on Vercel (`vercel dev` locally).
+
 4. **Open in browser**
    Navigate to `http://localhost:5173`
 
@@ -112,6 +100,7 @@ portfolio/
 - `npm run build` — Run TypeScript type checks (`tsc -b`) and bundle for production
 - `npm run preview` — Locally preview production build
 - `npm run lint` — Lint codebase using ESLint
+- `npm test` — Run the unit tests
 - `npm run type-check` — Perform strict TypeScript validation without emitting files
 
 ---
@@ -122,7 +111,7 @@ portfolio/
 2. **Hero (`Header`)**: Headline, career subtitle, resume link, contact button, and interactive Developer Telemetry HUD.
 3. **Projects (`Work`)**: Flagship AI resume analyzer breakdown + grid of web applications with live links and repository shortcuts.
 4. **Experience (`Experience`)**: Detailed career path across AZM Squad & Damen E-Payment detailing project impacts, challenges, and tech stack tags.
-5. **Contact (`Footer`)**: Reactive Web3Forms contact form with toast notifications and social platform links.
+5. **Contact (`Footer`)**: Contact form (Resend) with toast notifications and social platform links.
 
 ---
 

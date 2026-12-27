@@ -81,13 +81,15 @@ const Navbar = () => {
             className="mobile-menu-trigger"
             onClick={() => setToggle(!toggle)}
             aria-label="Toggle Navigation Menu"
+            aria-expanded={toggle}
+            aria-controls="mobile-menu"
           >
             {toggle ? <IconX size={22} /> : <IconMenu2 size={22} />}
           </button>
         </div>
 
         {toggle && (
-          <div className="mobile-menu-overlay">
+          <div className="mobile-menu-overlay" id="mobile-menu">
             <ul>
               {NAV_ITEMS.map((item) => (
                 <li key={`mobile-${item.id}`}>
